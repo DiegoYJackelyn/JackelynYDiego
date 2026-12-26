@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no">
 <title>Jackelyn &amp; Diego — Nuestra Boda</title>
 <meta name="description" content="Te invitamos a celebrar nuestro matrimonio · Domingo 7 de Marzo de 2027">
 <meta property="og:type" content="website">
@@ -70,7 +71,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .bank{width:100%;display:grid;gap:.9rem}
 .bank div{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:1rem}
 .bank h3{font:500 .95rem Jost,Arial,sans-serif;letter-spacing:.14em;color:var(--olive);margin-bottom:.3rem}
-.bank p{font-size:1.05rem;word-break:break-all}
+.bank p{font-family:Jost,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:lining-nums tabular-nums;font-size:1.05rem;letter-spacing:.06em;word-break:break-all}
 .bank small{font:400 .72rem Jost,Arial,sans-serif;letter-spacing:.1em;display:block;margin-top:.5rem}
 .bank button{margin-top:.5rem;padding:.55em 1.3em;font-size:.7rem;background:var(--olive);color:var(--bg)}
 .arch{background:var(--arch);color:var(--archink);border-radius:240px 240px 22px 22px;padding:4.5rem 1.8rem 2.2rem;width:100%;border:2px solid var(--gold);display:grid;gap:.8rem}
@@ -78,6 +79,8 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .arch em{font-size:1.1rem}
 .cnt{font-size:1.5rem;margin-top:.4rem}
 .cnt u{display:inline-block;min-width:3.4rem;text-decoration:none;border-bottom:1.5px solid var(--gold);color:#f1d9a0}
+.aviso{margin:1rem 0 .4rem;padding:.9rem 1.1rem;background:#fbf3dc;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:14px;font-size:1.2rem;line-height:1.4;color:var(--ink);text-align:center}
+.aviso strong{color:var(--olive);font-weight:600}
 .dt{display:grid;gap:.8rem;margin-top:.8rem}
 .dt div{display:grid;gap:.5rem;text-align:left;border:1px solid var(--line);border-radius:16px;padding:1rem}
 .dt b{font:500 .8rem Jost,Arial,sans-serif;letter-spacing:.12em;color:var(--olive)}
@@ -180,7 +183,7 @@ footer{padding:36px 24px 0;text-align:center}
     <p class="cnt">Invitación válida para ( <u id="n"></u> ) <span id="pl">personas</span></p>
     <p style="font-size:1rem"><em>Esta invitación es personal e intransferible.</em></p>
   </div>
-  <div id="dtw" style="display:none;width:100%"><p style="font-size:1rem">Para confirmar, completa los datos de cada asistente. Si no vendrán todos, deja en blanco a quienes no asistirán (el primero es obligatorio). Se enviarán por WhatsApp a Jackelyn y Diego y los usaremos solo para organizar el evento.</p><div id="datos" class="dt"></div></div>
+  <div id="dtw" style="display:none;width:100%"><p style="font-size:1rem">Para confirmar, completa los datos de cada asistente. Si no vendrán todos, deja en blanco a quienes no asistirán (el primero es obligatorio). Se enviarán por WhatsApp a Jackelyn y Diego y los usaremos solo para organizar el evento.</p><p class="aviso">Para poder organizar todo con cariño, te pedimos confirmar tu asistencia <strong>antes del 10 de enero de 2027</strong>. ¡Gracias por acompañarnos!</p><div id="datos" class="dt"></div></div>
   <p id="err" role="alert" style="display:none;color:#9c3b52;font-size:1.05rem"></p>
   <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
   <p class="fade" style="font-size:1rem">Nos encantaría verte ahí y celebrar juntos la vida y el amor.</p>
@@ -233,7 +236,7 @@ var cv=$("#cover video");
 if(cv){cv.muted=true;cv.defaultMuted=true;cv.setAttribute("webkit-playsinline","");
   var pv=function(){var p=cv.play();if(p&&p.catch)p.catch(function(){})};
   pv();cv.addEventListener("canplay",pv);cv.addEventListener("loadeddata",pv);
-  ["touchstart","pointerdown","scroll","keydown"].forEach(function(ev){window.addEventListener(ev,function f(){pv();window.removeEventListener(ev,f)},{passive:true})});
+  ["touchend","click","pointerup","scroll","keydown"].forEach(function(ev){window.addEventListener(ev,function f(){pv();window.removeEventListener(ev,f)},{passive:true})});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)pv()})}
 var els=document.querySelectorAll(".fade");
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.2});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add("in")})}
