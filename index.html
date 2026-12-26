@@ -229,6 +229,12 @@ $("#wa").addEventListener("click",function(ev){var i,v;
 var T=Date.UTC(2027,2,7,21,30);
 function tick(){var d=Math.max(0,T-Date.now()),b=$("#cd").children,v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];for(var i=0;i<4;i++)b[i].firstChild.textContent=v[i]}
 tick();setInterval(tick,1000);
+var cv=$("#cover video");
+if(cv){cv.muted=true;cv.defaultMuted=true;cv.setAttribute("webkit-playsinline","");
+  var pv=function(){var p=cv.play();if(p&&p.catch)p.catch(function(){})};
+  pv();cv.addEventListener("canplay",pv);cv.addEventListener("loadeddata",pv);
+  ["touchstart","pointerdown","scroll","keydown"].forEach(function(ev){window.addEventListener(ev,function f(){pv();window.removeEventListener(ev,f)},{passive:true})});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)pv()})}
 var els=document.querySelectorAll(".fade");
 if("IntersectionObserver" in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.2});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add("in")})}
 function fb(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
