@@ -85,7 +85,7 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .pk{display:flex;gap:.6rem;justify-content:center;margin-top:.5rem}
 .pk button{width:44px;height:44px;padding:0;border-radius:50%;font-size:1rem;background:transparent;border:1px solid #f1d9a0;color:#f6f2e4}
 .pk button.on{background:#f1d9a0;color:#3a4624}
-#cover{background:linear-gradient(to top,rgba(255,252,243,.96),rgba(255,252,243,.72) 32%,rgba(255,252,243,0) 60%),var(--photo) 50% 55%/cover;align-items:flex-end;padding:0 24px calc(48px + env(safe-area-inset-bottom,0px));color:#4a4a44}
+#cover{background:var(--photo) 50% 55%/cover;align-items:flex-end;padding:0 24px calc(48px + env(safe-area-inset-bottom,0px));color:#4a4a44}
 #cover>div{display:flex;flex-direction:column;align-items:center}
 #cover .arc{display:none}
 #cover .k{font-size:.7rem;letter-spacing:.2em;color:#55554d}
@@ -95,6 +95,11 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 #cover p:not(.k){font-size:1rem;letter-spacing:.22em}
 #open{background:transparent;color:var(--olive);border:1px solid var(--olive);animation:none;margin-top:1.3rem;padding:.9em 2.2em}
 #open:hover{background:var(--olive);color:#fff}
+#cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:0;background:transparent}
+#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,252,243,.96),rgba(255,252,243,.72) 32%,rgba(255,252,243,0) 60%);z-index:1;pointer-events:none}
+#cover>div{position:relative;z-index:2}
+#cover::before{z-index:3}
+@media (min-aspect-ratio:1/1),(prefers-reduced-motion:reduce){#cover video{display:none}}
 .s a:not(.btn){color:var(--olive)}
 footer{padding:36px 24px 0;text-align:center}
 .bq{display:block;margin:10px auto 0;width:min(90vw,440px)}
@@ -104,6 +109,7 @@ footer{padding:36px 24px 0;text-align:center}
 <body class="lock">
 
 <div id="cover">
+  <video src="fondo.mp4" autoplay muted loop playsinline preload="auto" disableremotePlayback aria-hidden="true"></video>
   <div>
     <p class="sans k">Con cariño, te invitamos a nuestro matrimonio</p>
     <h1 class="sc">Jackelyn<span class="amp">&amp;</span>Diego</h1>
@@ -265,7 +271,7 @@ function stop(){on=false;$("#mus").textContent="✕";if(au)au.pause();clearInter
 $("#mus").addEventListener("click",function(){on?stop():play()});
 $("#open").addEventListener("click",function(){
   play();$("#cover").classList.add("gone");document.body.classList.remove("lock");$("#mus").classList.add("on");
-  setTimeout(function(){$("#cover").style.display="none"},1500)});
+  setTimeout(function(){$("#cover").style.display="none";var vv=$("#cover video");if(vv)vv.pause()},1500)});
 })();
 </script>
 </body>
