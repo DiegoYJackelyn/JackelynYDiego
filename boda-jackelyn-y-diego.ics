@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jackelyn y Diego//Boda//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:boda-20270307@diegoyjackelyn.github.io
+DTSTAMP:20261228T120000Z
+DTSTART:20270307T213000Z
+DTEND:20270308T033000Z
+SUMMARY:Matrimonio de Jackelyn y Diego
+LOCATION:Centro de Convenciones Villa Illariy\, Pachacámac\, Lima\, Perú
+DESCRIPTION:Ceremonia civil y religiosa y recepción. Código de vestimenta: formal y elegante. Evento solo para adultos.
+URL:https://diegoyjackelyn.github.io/JackelynYDiego/
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Falta una semana para la boda de Jackelyn y Diego
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda de Jackelyn y Diego
+END:VALARM
+END:VEVENT
+END:VCALENDAR

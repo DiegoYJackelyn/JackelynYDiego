@@ -168,7 +168,7 @@ footer{padding:36px 24px 0;text-align:center}
     <div><p class="k sans">Ceremonia y recepción</p><p class="big">Centro de Convenciones Villa Illariy</p><p>Pachacámac</p></div>
   </div>
   <a class="btn fade" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+de+Convenciones+Villa+Illariy+Pachacamac" target="_blank" rel="noopener">Ver ubicación en el mapa</a>
-  <div class="cal fade"><button type="button" class="btn out" id="calbtn" aria-expanded="false">Guardar en mi calendario</button><div class="calopts" id="calopts" hidden><a class="btn out sm" id="calG" href="#" target="_blank" rel="noopener">Google Calendar</a><a class="btn out sm" id="calI" href="#" download="boda-jackelyn-y-diego.ics">Calendario de Apple</a></div></div>
+  <div class="cal fade"><button type="button" class="btn out" id="calbtn" aria-expanded="false">Guardar en mi calendario</button><div class="calopts" id="calopts" hidden><a class="btn out sm" id="calG" href="#" target="_blank" rel="noopener">Google Calendar</a><a class="btn out sm" id="calI" href="boda-jackelyn-y-diego.ics" type="text/calendar">Calendario de Apple</a></div></div>
   <p class="fade" style="margin-top:1rem">Faltan</p>
   <div class="cd fade" id="cd"><div><strong>0</strong><span>días</span></div><div><strong>0</strong><span>horas</span></div><div><strong>0</strong><span>min</span></div><div><strong>0</strong><span>seg</span></div></div>
 </section>
@@ -306,7 +306,7 @@ $("#open").addEventListener("click",function(){
 var CA=document.getElementById("calbtn");
 if(CA){
   var ev=function(){return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jackelyn y Diego//Boda//ES","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:boda-20270307@diegoyjackelyn.github.io","DTSTAMP:20261228T120000Z","DTSTART:20270307T213000Z","DTEND:20270308T033000Z","SUMMARY:Matrimonio de Jackelyn y Diego","LOCATION:Centro de Convenciones Villa Illariy\\, Pachacámac\\, Lima\\, Perú","DESCRIPTION:Ceremonia civil y religiosa y recepción. Código de vestimenta: formal y elegante. Evento solo para adultos.","URL:https://diegoyjackelyn.github.io/JackelynYDiego/","BEGIN:VALARM","TRIGGER:-P7D","ACTION:DISPLAY","DESCRIPTION:Falta una semana para la boda de Jackelyn y Diego","END:VALARM","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Mañana es la boda de Jackelyn y Diego","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")};
-  document.getElementById("calI").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ev());
+  /* iPhone: se abre el archivo .ics alojado en el sitio */
   document.getElementById("calG").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Matrimonio de Jackelyn y Diego")+"&dates=20270307T213000Z/20270308T033000Z&details="+encodeURIComponent("Ceremonia civil y religiosa y recepción. Código de vestimenta: formal y elegante. Evento solo para adultos.")+"&location="+encodeURIComponent("Centro de Convenciones Villa Illariy, Pachacámac, Lima, Perú");
   CA.addEventListener("click",function(){var o=document.getElementById("calopts"),h=o.hidden;o.hidden=!h;CA.setAttribute("aria-expanded",h?"true":"false")});
 }
