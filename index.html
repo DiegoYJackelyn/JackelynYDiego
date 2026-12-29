@@ -183,7 +183,7 @@ footer{padding:36px 24px 0;text-align:center}
     <p class="cnt">Invitación válida para ( <u id="n"></u> ) <span id="pl">personas</span></p>
     <p style="font-size:1rem"><em>Esta invitación es personal e intransferible.</em></p>
   </div>
-  <div id="dtw" style="display:none;width:100%"><p style="font-size:1rem">Para confirmar, completa los datos de cada asistente. Si no vendrán todos, deja en blanco a quienes no asistirán (el primero es obligatorio). Se enviarán por WhatsApp a Jackelyn y Diego y los usaremos solo para organizar el evento.</p><p class="aviso">Para poder organizar todo con cariño, te pedimos confirmar tu asistencia <strong>antes del 10 de enero de 2027</strong>. ¡Gracias por acompañarnos!</p><div id="datos" class="dt"></div></div>
+  <div id="dtw" style="display:none;width:100%"><p class="aviso">Para poder organizar todo con cariño, te pedimos confirmar tu asistencia <strong>antes del 10 de enero de 2027</strong>. ¡Gracias por acompañarnos!</p><div id="datos" class="dt"></div></div>
   <p id="err" role="alert" style="display:none;color:#9c3b52;font-size:1.05rem"></p>
   <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
   <p class="fade" style="font-size:1rem">Nos encantaría verte ahí y celebrar juntos la vida y el amor.</p>
@@ -204,7 +204,7 @@ function wa(){var t="Hola Jackelyn y Diego, confirmo mi asistencia a su matrimon
   $("#wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function dat(c){var el=$("#datos"),h="",i;
   for(i=0;i<c;i++){V[i]=V[i]||{n:"",d:"",t:""};
-    h+='<div><b>Asistente '+(i+1)+(i?' (opcional)':' (obligatorio)')+'</b><input data-i="'+i+'" data-f="n" placeholder="Nombre completo" autocomplete="off"><input data-i="'+i+'" data-f="d" inputmode="numeric" placeholder="DNI (8 dígitos)" autocomplete="off"><input data-i="'+i+'" data-f="t" inputmode="numeric" placeholder="Teléfono (9 dígitos)" autocomplete="off"></div>'}
+    h+='<div><b>Asistente '+(i+1)+'</b><input data-i="'+i+'" data-f="n" placeholder="Nombre completo" autocomplete="off"><input data-i="'+i+'" data-f="d" inputmode="numeric" placeholder="DNI (8 dígitos)" autocomplete="off"><input data-i="'+i+'" data-f="t" inputmode="numeric" placeholder="Teléfono (9 dígitos)" autocomplete="off"></div>'}
   el.innerHTML=h;
   el.querySelectorAll("input").forEach(function(x){var v=V[+x.dataset.i],f=x.dataset.f;x.value=v[f];
     x.addEventListener("input",function(){var s=x.value;

@@ -92,7 +92,7 @@ function wa(){var t="Hola Jackelyn y Diego, confirmo mi asistencia a su matrimon
   $("#wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
 function dat(c){var el=$("#datos"),h="",i;
   for(i=0;i<c;i++){V[i]=V[i]||{n:"",d:"",t:""};
-    h+='<div><b>Asistente '+(i+1)+(i?' (opcional)':' (obligatorio)')+'</b><input data-i="'+i+'" data-f="n" placeholder="Nombre completo" autocomplete="off"><input data-i="'+i+'" data-f="d" inputmode="numeric" placeholder="DNI (8 dígitos)" autocomplete="off"><input data-i="'+i+'" data-f="t" inputmode="numeric" placeholder="Teléfono (9 dígitos)" autocomplete="off"></div>'}
+    h+='<div><b>Asistente '+(i+1)+'</b><input data-i="'+i+'" data-f="n" placeholder="Nombre completo" autocomplete="off"><input data-i="'+i+'" data-f="d" inputmode="numeric" placeholder="DNI (8 dígitos)" autocomplete="off"><input data-i="'+i+'" data-f="t" inputmode="numeric" placeholder="Teléfono (9 dígitos)" autocomplete="off"></div>'}
   el.innerHTML=h;
   el.querySelectorAll("input").forEach(function(x){var v=V[+x.dataset.i],f=x.dataset.f;x.value=v[f];
     x.addEventListener("input",function(){var s=x.value;
