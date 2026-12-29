@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="format-detection" content="telephone=no">
+<title>Confirma tu asistencia — Jackelyn &amp; Diego</title>
+<meta name="description" content="Matrimonio de Jackelyn y Diego · domingo 7 de marzo de 2027. Confirma tu asistencia aquí.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Confirma tu asistencia — Jackelyn &amp; Diego">
+<meta property="og:description" content="Nuestro matrimonio · domingo 7 de marzo de 2027. Confirma tu asistencia aquí.">
+<meta property="og:image" content="https://diegoyjackelyn.github.io/JackelynYDiego/vista-previa.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:url" content="https://diegoyjackelyn.github.io/JackelynYDiego/confirmar-arco.html">
+<meta property="og:locale" content="es_PE">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{--olive:#4f5d2f;--gold:#b08a35;--cream:#f5f0e1;--ivory:#fffefa;--ink:#3a3a34;--mut:#5d5d53;--line:#cfc7ae}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 Jost,"Helvetica Neue",Arial,sans-serif;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+p,h1{margin:0}
+.wrap{max-width:440px;margin:0 auto;padding:34px 22px 56px;text-align:center}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--olive)}
+h1{margin:8px 0 28px;font-weight:300;font-size:clamp(25px,7.6vw,33px);letter-spacing:.2em;text-transform:uppercase;line-height:1.25;color:var(--olive)}
+h1 span{color:var(--gold);font-weight:400;margin:0 .1em}
+.lead{font-size:15px;color:var(--mut)}
+.date{margin-top:6px;font-weight:300;font-size:clamp(27px,8vw,32px);line-height:1.15;letter-spacing:-.01em}
+.time{margin-top:8px;font-weight:500;font-size:16px;color:var(--olive)}
+.place{margin-top:18px}
+.place small{display:block;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);margin-bottom:2px}
+.place span{font-size:18px;line-height:1.35}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.pill{display:inline-block;border:1px solid var(--olive);color:var(--olive);background:transparent;border-radius:999px;padding:10px 18px;font:500 14px Jost,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.pill.sm{padding:8px 14px;font-size:13px}
+.calopts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.calopts[hidden]{display:none}
+.aviso{margin:28px 0 0;padding:16px 18px;background:#fbf3dc;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:14px;font-size:16px;line-height:1.5}
+.aviso strong{display:block;margin:6px 0;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase;color:var(--olive)}
+.arch{position:relative;width:240px;height:270px;margin:30px auto 12px;border:1.5px solid var(--gold);border-radius:120px 120px 0 0;overflow:hidden}
+#fill{position:absolute;left:0;right:0;bottom:0;height:12%;background:rgba(79,93,47,.18);transition:height .9s cubic-bezier(.45,0,.2,1),background-color .7s}
+#q{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px;color:var(--ink);transition:color .6s}
+#qs{font-size:13px;margin-bottom:8px;color:inherit}
+#qt{font-weight:300;font-size:30px;line-height:1.15;letter-spacing:-.01em;color:inherit}
+#passline{font-size:14px;color:var(--mut);margin-bottom:14px}
+#ctl{max-width:340px;margin:0 auto;text-align:left;min-height:230px}
+label{display:block;font-weight:500;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--ivory);padding:0 14px;font:400 16px Jost,Arial,sans-serif;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:10px;border-radius:999px;background:var(--olive);color:var(--ivory);border:1px solid var(--olive);font:500 15px Jost,Arial,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--olive)}
+.chips{display:flex;gap:10px;justify-content:center;margin:6px 0 8px}
+.chip{width:48px;height:48px;border-radius:50%;border:1px solid var(--olive);background:transparent;color:var(--olive);font:500 17px Jost,Arial,sans-serif;cursor:pointer;padding:0}
+.chip.on{background:var(--olive);color:var(--ivory)}
+.err{min-height:20px;margin:6px 0 0;font-size:14px;color:#9c3b52}
+.note{margin:0 0 8px;font-size:14px;color:var(--mut);text-align:center}
+.adultos{margin:30px 0 0;font-size:15px;line-height:1.55;color:#4f4f48}
+.adultos b{font-weight:600;color:var(--olive)}
+.gracias{margin-top:22px;font-weight:300;font-size:30px;letter-spacing:.08em;color:var(--gold)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#fill,#q{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Confirmación de asistencia</p>
+  <h1>Jackelyn <span>&amp;</span> Diego</h1>
+  <p class="lead">Nuestro matrimonio civil y religioso se realizará el</p>
+  <p class="date">Domingo 7 de marzo de 2027</p>
+  <p class="time">4:30&nbsp;p.&nbsp;m. · hora exacta</p>
+  <p class="place"><small>Ceremonia y recepción</small><span>Centro de Convenciones Villa Illariy, Pachacámac</span></p>
+  <div class="row"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+de+Convenciones+Villa+Illariy+Pachacamac" target="_blank" rel="noopener">Ver ubicación en el mapa</a><button type="button" class="pill" id="calbtn" aria-expanded="false">Guardar en mi calendario</button></div>
+  <div class="calopts" id="calopts" hidden><a class="pill sm" id="calG" href="#" target="_blank" rel="noopener">Google Calendar</a><a class="pill sm" href="boda-jackelyn-y-diego.ics" type="text/calendar">Calendario de Apple</a></div>
+  <p class="aviso">Para poder organizar todo con cariño, te pedimos confirmar tu asistencia <strong>antes del 10 de enero de 2027.</strong> ¡Gracias por acompañarnos!</p>
+  <div class="arch" id="arch"><div id="fill"></div><div id="q"><p id="qs">Tu respuesta</p><p id="qt" aria-live="polite">¿Nos acompañas?</p></div></div>
+  <p id="passline"></p>
+  <div id="ctl"></div>
+  <p class="adultos">Con todo nuestro cariño: esta será una celebración <b>SOLO PARA ADULTOS</b>, para que todos disfrutemos de la noche. ¡Gracias por entendernos!</p>
+  <p class="gracias">¡Gracias!</p>
+</main>
+<script>
+(function(){
+var WA="51979756506";
+var $=function(i){return document.getElementById(i)};
+var NM=["","un","dos","tres","cuatro","cinco"],H=location.hash.slice(1),pass=0,i;
+for(i=1;i<6;i++)if(H===NM[i]+(i>1?"-invitados":"-invitado"))pass=i;
+var S="q",max=pass,k=0,n=0,sel=pass||2,who="",D=[];
+for(i=0;i<5;i++)D.push({n:"",d:"",t:""});
+$("passline").textContent=pass?"Invitación válida para "+pass+(pass===1?" persona":" personas"):"";
+function err(m){var e=$("err");if(e)e.textContent=m}
+function arch(p,t,s,done){$("fill").style.height=p+"%";$("fill").style.background=done?"#4f5d2f":"rgba(79,93,47,.18)";$("q").style.color=done?"#fffefa":"#3a3a34";$("qt").textContent=t;$("qs").textContent=s}
+function btn(id,l,pri){return '<button type="button" id="'+id+'" class="btn'+(pri?'':' ghost')+'">'+l+'</button>'}
+function field(id,l,m){return '<label for="'+id+'">'+l+'</label><input id="'+id+'" inputmode="'+m+'" autocomplete="off">'}
+function msg(){var A=D.slice(0,n),t="Hola Jackelyn y Diego, confirmo mi asistencia a su matrimonio el 7 de marzo de 2027."+(n===1?" Asistirá 1 persona":" Asistiremos "+n+" personas")+(pass&&n<pass?" (mi invitación era para "+pass+" personas)":"")+".\n\n"+(n===1?"Datos del asistente:":"Datos de los asistentes:");
+  A.forEach(function(a,j){t+="\n\n"+(j+1)+". Nombre: "+a.n.trim()+"\nDNI: "+a.d+"\nTeléfono: "+a.t});
+  return "https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function render(){var c=$("ctl"),h="",j;
+  if(S==="q"){arch(12,"¿Nos acompañas?","Tu respuesta",0);h=btn("yes","Sí, allí estaré",1)+btn("no","No podré asistir",0)}
+  else if(S==="cnt"){arch(28,"¿Cuántos serán?","Máximo 5 personas",0);h='<div class="chips">';for(j=1;j<6;j++)h+='<button type="button" class="chip'+(j===sel?' on':'')+'" data-n="'+j+'" aria-pressed="'+(j===sel)+'" aria-label="'+j+(j===1?' persona':' personas')+'">'+j+'</button>';h+='</div>'+btn("go","Continuar",1)+btn("back","Atrás",0)}
+  else if(S==="att"){arch(36+Math.round(k/max*40),"Cuéntanos quién viene","Asistente "+(k+1)+" de "+max,0);h=field("in_n","Nombre completo","text")+field("in_d","DNI (8 dígitos)","numeric")+field("in_t","Teléfono (9 dígitos)","numeric")+'<p id="err" class="err" aria-live="polite"></p>'+btn("next",k+1<max?"Siguiente asistente":"Terminar",1)+(k>0?btn("solo","Somos solo "+k,0):btn("back","Atrás",0))}
+  else if(S==="send"){arch(92,"Un último paso","Falta enviar tu confirmación",0);h='<p class="note">Al tocar el botón se abre WhatsApp con tus datos ya escritos. Solo falta enviarlos.</p><a id="wa" class="btn" href="'+msg()+'" target="_blank" rel="noopener">Enviar confirmación por WhatsApp</a>'+btn("rev","Revisar mis datos",0)}
+  else if(S==="done"){arch(100,"Nos vemos el 7 de marzo","Gracias por confirmar",1);h='<p class="note">Si no se abrió WhatsApp, puedes volver a intentarlo.</p><a class="btn ghost" href="'+msg()+'" target="_blank" rel="noopener">Abrir WhatsApp otra vez</a>'}
+  else{arch(22,"Te vamos a extrañar","Gracias por avisarnos",0);h=field("in_w","Tu nombre","text")+'<p id="err" class="err" aria-live="polite"></p><a id="wano" class="btn" href="#" target="_blank" rel="noopener">Avisarles por WhatsApp</a>'+btn("chg","Cambiar mi respuesta",0)}
+  c.innerHTML=h;
+  if($("in_n")){$("in_n").value=D[k].n;$("in_d").value=D[k].d;$("in_t").value=D[k].t}
+  if($("in_w"))$("in_w").value=who}
+$("ctl").addEventListener("click",function(e){
+  var b=e.target.closest("button,a");if(!b)return;var id=b.id,d;
+  if(b.dataset&&b.dataset.n){sel=+b.dataset.n;render();return}
+  if(id==="wa"){setTimeout(function(){S="done";render()},900);return}
+  if(id==="wano"){var w=$("in_w").value.trim();if(w.length<3){e.preventDefault();err("Escribe tu nombre para avisarles.");return}who=w;b.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Jackelyn y Diego, soy "+w+". Lamento no poder asistir a su matrimonio el 7 de marzo de 2027. ¡Gracias por la invitación!");return}
+  if(id==="yes"){if(pass){max=pass;k=0;S="att"}else S="cnt"}
+  else if(id==="no")S="no";
+  else if(id==="back")S=(S==="att"&&!pass)?"cnt":"q";
+  else if(id==="go"){max=sel;k=0;S="att"}
+  else if(id==="next"){d=D[k];
+    if(d.n.trim().length<3){err("Escribe el nombre completo del asistente "+(k+1)+".");return}
+    if(!/^\d{8}$/.test(d.d)){err("El DNI del asistente "+(k+1)+" debe tener 8 dígitos.");return}
+    if(d.t.length<7){err("Escribe el teléfono del asistente "+(k+1)+" (9 dígitos).");return}
+    if(k+1<max)k++;else{n=max;S="send"}}
+  else if(id==="solo"){n=k;S="send"}
+  else if(id==="rev"){k=0;S="att"}
+  else if(id==="chg")S="q";
+  else return;
+  render()});
+$("ctl").addEventListener("input",function(e){var t=e.target,v=t.value,d=D[k];
+  if(t.id==="in_d"){v=v.replace(/\D/g,"").slice(0,8);d.d=v}
+  else if(t.id==="in_t"){v=v.replace(/\D/g,"");if(v.length>9&&v.indexOf("51")===0)v=v.slice(2);v=v.slice(0,9);d.t=v}
+  else if(t.id==="in_n")d.n=v;
+  else if(t.id==="in_w")who=v;
+  else return;
+  if(v!==t.value)t.value=v;err("")});
+var CA=$("calbtn");
+$("calG").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Matrimonio de Jackelyn y Diego")+"&dates=20270307T213000Z/20270308T033000Z&details="+encodeURIComponent("Ceremonia civil y religiosa y recepción. Código de vestimenta: formal y elegante. Evento solo para adultos.")+"&location="+encodeURIComponent("Centro de Convenciones Villa Illariy, Pachacámac, Lima, Perú");
+CA.addEventListener("click",function(){var o=$("calopts");o.hidden=!o.hidden;CA.setAttribute("aria-expanded",o.hidden?"false":"true")});
+render();
+})();
+</script>
+</body>
+</html>
