@@ -39,6 +39,10 @@ h1,h2,p{margin:0}
 button,.btn{font:500 .8rem Jost,Arial,sans-serif;letter-spacing:.14em;background:var(--olive);color:#fff;border:0;border-radius:999px;padding:.95em 2em;cursor:pointer;text-decoration:none;display:inline-block;width:auto}
 .btn.out{background:transparent;color:var(--olive);border:1px solid var(--olive);padding:.7em 1.6em}
 button:focus-visible,.btn:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.btn.sm{padding:.6em 1.2em;font-size:.72rem}
+.cal{display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.calopts{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.calopts[hidden]{display:none}
 .pass{font-size:1.45rem}
 .pass u{display:inline-block;min-width:2.4rem;text-decoration:none;border-bottom:1.5px solid var(--gold);color:var(--olive)}
 .pk{display:flex;gap:.6rem;justify-content:center;margin-top:.5rem}
@@ -67,6 +71,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--olive);outline-o
     <div><p class="k sans">Ceremonia y recepción</p><p class="big">Centro de Convenciones Villa Illariy</p><p>Pachacámac</p></div>
   </div>
   <div><a class="btn out" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+de+Convenciones+Villa+Illariy+Pachacamac" target="_blank" rel="noopener">Ver ubicación en el mapa</a></div>
+  <div class="cal"><button type="button" class="btn out" id="calbtn" aria-expanded="false">Guardar en mi calendario</button><div class="calopts" id="calopts" hidden><a class="btn out sm" id="calG" href="#" target="_blank" rel="noopener">Google Calendar</a><a class="btn out sm" id="calI" href="#" download="boda-jackelyn-y-diego.ics">Calendario de Apple</a></div></div>
   <p class="pass">Invitación válida para ( <u id="n"></u> ) <span id="pl">personas</span></p>
   <div id="pick"><p><em>¿Cuántas personas asistirán? (máximo 5)</em></p><div class="pk"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button></div></div>
   <div id="dtw" style="display:none">
@@ -117,6 +122,13 @@ $("#wa").addEventListener("click",function(ev){var i,v;
     if(!/^\d{8}$/.test(v.d)){ev.preventDefault();return err("El DNI del asistente "+(i+1)+" debe tener 8 números.")}
     if(v.t.length<7){ev.preventDefault();return err("Escribe el teléfono del asistente "+(i+1)+" (9 dígitos).")}}
   err("")});
+var CA=document.getElementById("calbtn");
+if(CA){
+  var ev=function(){return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Jackelyn y Diego//Boda//ES","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:boda-20270307@diegoyjackelyn.github.io","DTSTAMP:20261228T120000Z","DTSTART:20270307T213000Z","DTEND:20270308T033000Z","SUMMARY:Matrimonio de Jackelyn y Diego","LOCATION:Centro de Convenciones Villa Illariy\\, Pachacámac\\, Lima\\, Perú","DESCRIPTION:Ceremonia civil y religiosa y recepción. Código de vestimenta: formal y elegante. Evento solo para adultos.","URL:https://diegoyjackelyn.github.io/JackelynYDiego/","BEGIN:VALARM","TRIGGER:-P7D","ACTION:DISPLAY","DESCRIPTION:Falta una semana para la boda de Jackelyn y Diego","END:VALARM","BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Mañana es la boda de Jackelyn y Diego","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n")};
+  document.getElementById("calI").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ev());
+  document.getElementById("calG").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Matrimonio de Jackelyn y Diego")+"&dates=20270307T213000Z/20270308T033000Z&details="+encodeURIComponent("Ceremonia civil y religiosa y recepción. Código de vestimenta: formal y elegante. Evento solo para adultos.")+"&location="+encodeURIComponent("Centro de Convenciones Villa Illariy, Pachacámac, Lima, Perú");
+  CA.addEventListener("click",function(){var o=document.getElementById("calopts"),h=o.hidden;o.hidden=!h;CA.setAttribute("aria-expanded",h?"true":"false")});
+}
 })();
 </script>
 </body>
