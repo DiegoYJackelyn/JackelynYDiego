@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light only">
 <meta name="format-detection" content="telephone=no">
 <title>Confirma tu asistencia — Jackelyn &amp; Diego</title>
-<meta name="description" content="Matrimonio de Jackelyn y Diego · Domingo 7 de Marzo de 2027. Confirma tu asistencia aquí.">
+<meta name="description" content="Matrimonio de Jackelyn y Diego · domingo 7 de marzo de 2027. Confirma tu asistencia aquí.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Confirma tu asistencia — Jackelyn &amp; Diego">
-<meta property="og:description" content="Nuestro matrimonio · Domingo 7 de Marzo de 2027. Confirma tu asistencia aquí.">
+<meta property="og:description" content="Nuestro matrimonio · domingo 7 de marzo de 2027. Confirma tu asistencia aquí.">
 <meta property="og:image" content="https://diegoyjackelyn.github.io/JackelynYDiego/vista-previa.jpg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="600">
@@ -43,6 +43,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--olive);outline-o
 .cal{display:flex;flex-direction:column;align-items:center;gap:.7rem}
 .calopts{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
 .calopts[hidden]{display:none}
+body{font-variant-numeric:lining-nums}
 .pass{font-size:1.45rem}
 .pass u{display:inline-block;min-width:2.4rem;text-decoration:none;border-bottom:1.5px solid var(--gold);color:var(--olive)}
 .pk{display:flex;gap:.6rem;justify-content:center;margin-top:.5rem}
@@ -50,7 +51,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--olive);outline-o
 .pk button.on{background:var(--olive);color:#fff;border-color:var(--olive)}
 .aviso{margin:.4rem 0;padding:.9rem 1.1rem;background:#fbf3dc;border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:14px;font-size:1.2rem;line-height:1.4}
 .aviso strong{display:block;margin:.35rem 0;font-size:1.55rem;line-height:1.25;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--olive)}
-.adultos{font-size:1.12rem;font-style:italic;color:#6b6b60;line-height:1.45;margin:.2rem 0 .4rem}
+.adultos{font-size:1.12rem;font-style:italic;color:#4f4f48;line-height:1.45;margin:.2rem 0 .4rem}
 .adultos b{font-style:normal;font-weight:600;color:var(--olive);letter-spacing:.03em}
 .dt{display:grid;gap:.8rem;margin-top:.8rem}
 .dt div{display:grid;gap:.5rem;text-align:left;border:1px solid var(--line);border-radius:16px;padding:1rem}
@@ -67,7 +68,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--olive);outline-o
   <p>Nuestro matrimonio civil y religioso se realizará el</p>
   <div class="grid">
     <div><p class="k sans">Domingo</p><p class="big">7 de marzo</p><p>2027</p></div>
-    <div><p class="k sans">Hora</p><p class="big">4:30 pm</p><p>hora exacta</p></div>
+    <div><p class="k sans">Hora</p><p class="big">4:30&nbsp;p.&nbsp;m.</p><p>hora exacta</p></div>
     <div><p class="k sans">Ceremonia y recepción</p><p class="big">Centro de Convenciones Villa Illariy</p><p>Pachacámac</p></div>
   </div>
   <div><a class="btn out" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+de+Convenciones+Villa+Illariy+Pachacamac" target="_blank" rel="noopener">Ver ubicación en el mapa</a></div>
@@ -91,7 +92,7 @@ var NM=["","un","dos","tres","cuatro","cinco"],V=[],sel=0,cur=0,shown=-1;
 function err(m){var e=$("#err");e.textContent=m;e.style.display=m?"block":"none"}
 function fl(){var r=[],i;for(i=0;i<cur;i++)if(V[i]&&(V[i].n.trim()||V[i].d||V[i].t))r.push(V[i]);return r}
 function wa(){var t="Hola Jackelyn y Diego, confirmo mi asistencia a su matrimonio el 7 de marzo de 2027.",F=fl(),n=Math.max(F.length,1),i,v;
-  if(cur){t+=" Asistiremos "+n+(n===1?" persona":" personas")+(n<cur?" (mi pase era para "+cur+")":"")+".\n\nDatos de los asistentes:";
+  if(cur){t+=(n===1?" Asistirá 1 persona":" Asistiremos "+n+" personas")+(n<cur?" (mi invitación era para "+cur+" personas)":"")+".\n\n"+(n===1?"Datos del asistente:":"Datos de los asistentes:");
     for(i=0;i<F.length;i++){v=F[i];t+="\n\n"+(i+1)+". Nombre: "+(v.n.trim()||"___")+"\nDNI: "+(v.d||"___")+"\nTeléfono: "+(v.t||"___")}}
   else t+=" Asistiremos ___ personas.";
   $("#wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
@@ -119,7 +120,7 @@ $("#wa").addEventListener("click",function(ev){var i,v;
   if(!cur){ev.preventDefault();return err("Elige cuántas personas asistirán.")}
   for(i=0;i<cur;i++){v=V[i];if(i>0&&!(v.n.trim()||v.d||v.t))continue;
     if(v.n.trim().length<3){ev.preventDefault();return err("Escribe el nombre completo del asistente "+(i+1)+".")}
-    if(!/^\d{8}$/.test(v.d)){ev.preventDefault();return err("El DNI del asistente "+(i+1)+" debe tener 8 números.")}
+    if(!/^\d{8}$/.test(v.d)){ev.preventDefault();return err("El DNI del asistente "+(i+1)+" debe tener 8 dígitos.")}
     if(v.t.length<7){ev.preventDefault();return err("Escribe el teléfono del asistente "+(i+1)+" (9 dígitos).")}}
   err("")});
 var CA=document.getElementById("calbtn");
