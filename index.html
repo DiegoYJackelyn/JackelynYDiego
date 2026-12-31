@@ -108,6 +108,14 @@ button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--
 .cal{display:flex;flex-direction:column;align-items:center;gap:.7rem}
 .calopts{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
 .calopts[hidden]{display:none}
+.rq{font-size:1.9rem;line-height:1.15;color:var(--olive);font-weight:500}
+.rb{display:flex;gap:.6rem;width:100%}
+.rb button{flex:1;height:50px;padding:0 .6rem;border-radius:999px;font:500 .82rem Jost,Arial,sans-serif;letter-spacing:.04em;background:transparent;color:var(--olive);border:1px solid var(--olive)}
+.rb button[aria-pressed="true"]{background:var(--olive);color:#fff}
+#pick .pk button{border-color:var(--olive);color:var(--olive)}
+#pick .pk button.on{background:var(--olive);color:#fff}
+.adultos{margin:.7rem 0 .4rem;padding:.9rem 1.1rem;border:1px solid var(--olive);border-radius:14px;font-size:1.22rem;font-style:italic;line-height:1.45;color:#3a3a34;text-align:center}
+.adultos b{font-style:normal;font-weight:700;font-size:1.15em;letter-spacing:.06em;color:var(--olive);border-bottom:2px solid var(--gold)}
 body{font-variant-numeric:lining-nums}
 .s a:not(.btn){color:var(--olive)}
 footer{padding:36px 24px 0;text-align:center}
@@ -184,13 +192,18 @@ footer{padding:36px 24px 0;text-align:center}
     <p class="sans k" style="color:var(--archink)">Con cariño</p>
     <h2 class="sc">Estás invitado(a)</h2>
     <hr class="rule">
-    <p>Queremos que esta noche sea un respiro para ti y un recuerdo para todos. Por eso, la pensamos como una velada para adultos. Gracias por entenderlo con tanto cariño.</p>
+    <p>Queremos que esta noche sea un respiro para ti y un recuerdo para todos.</p>
     <p><em>«Se busca gente con poca vergüenza y muchas ganas de bailar para un evento de alto riesgo. Abstenerse personas con sueño temprano.»</em></p>
-    <div id="pick"><p><em>¿Cuántas personas asistirán? (máximo 5)</em></p><div class="pk"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button></div></div>
+    
     <p class="cnt">Invitación válida para ( <u id="n"></u> ) <span id="pl">personas</span></p>
     <p style="font-size:1rem"><em>Esta invitación es personal e intransferible.</em></p>
   </div>
-  <div id="dtw" style="display:none;width:100%"><p class="aviso">Para poder organizar todo con cariño, te pedimos confirmar tu asistencia <strong>antes del 10 de enero de 2027</strong>. ¡Gracias por acompañarnos!</p><div id="datos" class="dt"></div></div>
+  <p class="aviso">Para poder organizar todo con cariño, te pedimos confirmar tu asistencia <strong>antes del 10 de enero de 2027</strong>. ¡Gracias por acompañarnos!</p>
+  <p class="adultos">Con todo nuestro cariño: esta será una celebración <b>SOLO PARA ADULTOS</b>, para que todos disfrutemos de la noche. ¡Gracias por entendernos!</p>
+  <div id="rsvp" style="width:100%"><p class="rq">¿Nos acompañas?</p><div class="rb"><button type="button" id="rsi" aria-pressed="false">Sí, allí estaré</button><button type="button" id="rno" aria-pressed="false">No podré asistir</button></div></div>
+  <div id="pick" style="display:none"><p><em>¿Cuántas personas asistirán? (máximo 5)</em></p><div class="pk"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button></div></div>
+  <div id="dtw" style="display:none;width:100%"><div id="datos" class="dt"></div></div>
+  <div id="nob" style="display:none;width:100%"><p class="sc" style="font-size:2.2rem">Te vamos a extrañar</p><p style="font-size:1.05rem">Gracias por avisarnos.</p><div class="dt"><div><b>Tu nombre</b><input id="in_w" placeholder="Nombre completo" autocomplete="off"></div></div><a class="btn" id="wano" href="#" target="_blank" rel="noopener" style="margin-top:.8rem">Avisarles por WhatsApp</a></div>
   <p id="err" role="alert" style="display:none;color:#9c3b52;font-size:1.05rem"></p>
   <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
   <p class="fade" style="font-size:1rem">Nos encantaría verte allí y celebrar juntos la vida y el amor.</p>
@@ -201,7 +214,7 @@ footer{padding:36px 24px 0;text-align:center}
 (function(){
 var WA="51979756506";
 var $=function(s){return document.querySelector(s)};
-var NM=["","un","dos","tres","cuatro","cinco"],V=[],sel=0,cur=0,shown=-1;
+var NM=["","un","dos","tres","cuatro","cinco"],V=[],sel=0,cur=0,shown=-1,mode="",who="";
 function err(m){var e=$("#err");e.textContent=m;e.style.display=m?"":"none"}
 function fl(){var r=[],i;for(i=0;i<cur;i++)if(V[i]&&(V[i].n.trim()||V[i].d||V[i].t))r.push(V[i]);return r}
 function wa(){var t="Hola Jackelyn y Diego, confirmo mi asistencia a su matrimonio el 7 de marzo de 2027.",F=fl(),n=Math.max(F.length,1),i,v;
@@ -221,14 +234,18 @@ function dat(c){var el=$("#datos"),h="",i;
 function pase(){var h=location.hash.slice(1),c=0,i;
   for(i=1;i<6;i++)if(h===NM[i]+(i>1?"-invitados":"-invitado"))c=i;
   var fijo=c>0;if(!fijo)c=sel;
-  $("#pick").style.display=fijo?"none":"";
+  $("#pick").style.display=(fijo||mode!=="si")?"none":"";
   document.querySelectorAll("#pick button").forEach(function(b){b.classList.toggle("on",+b.dataset.k===c)});
   $("#n").innerHTML=c?c:"&nbsp;&nbsp;&nbsp;&nbsp;";$("#pl").textContent=c===1?"persona":"personas";
-  cur=c;$("#dtw").style.display=c?"":"none";
+  cur=c;$("#dtw").style.display=(c&&mode==="si")?"":"none";$("#wa").style.display=mode==="si"?"":"none";$("#nob").style.display=mode==="no"?"":"none";
   if(c!==shown){shown=c;dat(c)}
   wa()}
 document.querySelectorAll("#pick button").forEach(function(b){b.addEventListener("click",function(){sel=+b.dataset.k;pase()})});
 pase();window.addEventListener("hashchange",pase);
+function setm(m){mode=m;$("#rsi").setAttribute("aria-pressed",m==="si");$("#rno").setAttribute("aria-pressed",m==="no");err("");pase()}
+$("#rsi").addEventListener("click",function(){setm("si")});$("#rno").addEventListener("click",function(){setm("no")});
+$("#in_w").addEventListener("input",function(){who=this.value;err("")});
+$("#wano").addEventListener("click",function(ev){var w=who.trim();if(w.length<3){ev.preventDefault();return err("Escribe tu nombre para avisarles.")}err("");this.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola Jackelyn y Diego, soy "+w+". Lamento no poder asistir a su matrimonio el 7 de marzo de 2027. ¡Gracias por la invitación!")});
 $("#wa").addEventListener("click",function(ev){var i,v;
   if(!cur){ev.preventDefault();return err("Elige cuántas personas asistirán.")}
   for(i=0;i<cur;i++){v=V[i];if(i>0&&!(v.n.trim()||v.d||v.t))continue;
